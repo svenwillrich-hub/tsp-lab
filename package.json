@@ -1,0 +1,20 @@
+{
+  "name": "tsp-lab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run",
+    "benchmark": "vite-node scripts/benchmark.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vite-node": "^6.0.0",
+    "vitest": "^5.1.2"
+  }
+}

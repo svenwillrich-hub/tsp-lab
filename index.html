@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Watch six algorithms race for the shortest tour." />
+    <title>TSP Lab</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M2 13 5 3l5 7 4-7' fill='none' stroke='%23e4572e' stroke-width='2'/></svg>" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>TSP Lab</h1>
+      <p>Six algorithms look for the shortest round trip through the same cities. Who gets closest to the optimum?</p>
+    </header>
+    <section class="controls" aria-label="Controls">
+      <label>Cities <select id="instance"></select></label>
+      <label>Speed <input id="speed" type="range" min="0" max="10" value="4" /></label>
+      <button id="toggle" class="primary">Pause</button>
+      <button id="restart">Restart</button>
+      <p id="hint"></p>
+    </section>
+    <main id="race"></main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

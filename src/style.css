@@ -1,0 +1,60 @@
+:root {
+  --ground: #eef2f5;
+  --panel: #ffffff;
+  --ink: #16263a;
+  --muted: #5b6b7d;
+  --line: #d3dce4;
+  --route: #2f6690;
+  --lead: #e4572e;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #0f1822;
+    --panel: #17232f;
+    --ink: #e8eef4;
+    --muted: #9bacbd;
+    --line: #2b3b4b;
+    --route: #7fb4dc;
+    --lead: #ff7a52;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0 auto;
+  max-width: 1320px;
+  padding: 24px 20px 40px;
+  background: var(--ground);
+  color: var(--ink);
+  font: 16px/1.5 system-ui, sans-serif;
+}
+header { display: flex; flex-wrap: wrap; gap: 4px 20px; align-items: baseline; }
+h1 { margin: 0; font-size: 1.9rem; letter-spacing: -0.02em; }
+header p { margin: 0; color: var(--muted); }
+.controls { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin: 18px 0; }
+.controls label { display: flex; gap: 8px; align-items: center; min-width: 0; }
+.controls select { min-width: 0; max-width: 100%; }
+#hint { margin: 0; color: var(--muted); font-size: 0.9rem; }
+select, button {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+  color: inherit;
+  font: inherit;
+}
+button { cursor: pointer; }
+button.primary { background: var(--ink); border-color: var(--ink); color: var(--ground); }
+:focus-visible { outline: 3px solid var(--lead); outline-offset: 2px; }
+input[type="range"] { accent-color: var(--route); }
+main { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 14px; }
+.panel { padding: 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+.panel.lead { border-color: var(--lead); box-shadow: inset 0 0 0 1px var(--lead); }
+.panel h2 { display: flex; justify-content: space-between; margin: 0; font-size: 1.02rem; }
+.panel p { margin: 2px 0 8px; min-height: 3em; color: var(--muted); font-size: 0.88rem; }
+.panel canvas { display: block; width: 100%; aspect-ratio: 4 / 3; }
+.panel .length { font-variant-numeric: tabular-nums; }
+.panel .gap { font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+.panel.lead .gap { color: var(--lead); }
+.own canvas { cursor: crosshair; }
